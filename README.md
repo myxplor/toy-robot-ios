@@ -1,56 +1,36 @@
-# Toy Robot Simulator
+# ToyRobot
+This project is an implementation of the classic Toy Robot Simulator coding challenge.
+It’s built in Swift, using SwiftUI with an MVVM architecture to keep things clean and testable.
+The simulator lets you control a robot on a 5×5 grid using simple text commands.
+Invalid moves are ignored, and the robot won’t fall off the table.
 
-The following should be written in Swift
+Features
+Supports the commands:
+PLACE X,Y,F → put the robot on the table
+MOVE → move one step forward
+LEFT / RIGHT → rotate 90°
+REPORT → output the current position and direction
+Prevents falling off the grid
+Ignores commands until the first valid PLACE
+Includes unit tests for all sample scenarios
 
-## Description:
-- The application is a simulation of a toy robot moving on a square tabletop, of dimensions 5 units x 5 units.  
-- There are no other obstructions on the table surface.  
-- The robot is free to roam around the surface of the table, but must be prevented from falling to destruction. Any movement
-that would result in the robot falling from the table must be prevented, however further valid movement commands must still
-be allowed.  
+Tech
+Swift 5.9+
+SwiftUI
+MVVM
+Xcode 15+, iOS 16+
 
-## Commands
-- *PLACE X,Y,F*: will put the toy robot on the table in position X,Y and facing NORTH, SOUTH, EAST or WEST. The origin (0,0) can be considered to be the SOUTH WEST most corner. The first valid command to the robot is a PLACE command, after that, any sequence of commands may be issued, in any order, including another PLACE command. The application should discard all commands in the sequence until a valid PLACE command has been executed.
-- *MOVE*: will move the toy robot one unit forward in the direction it is currently facing.
-- *LEFT*: will rotate the robot 90 degrees in the specified direction without changing the position of the robot.
-- *RIGHT*: will rotate the robot 90 degrees in the specified direction without changing the position of the robot.
-- *REPORT*: will announce the X,Y and F of the robot. This can be in any form, but standard output is sufficient.
-
-## Notes
-- A robot that is not on the table can choose the ignore the MOVE, LEFT, RIGHT and REPORT commands.  
-- Input can be from a file, or from standard input, as the developer chooses.  
-- Provide test data to exercise the application.  
-
-
-## Constraints
-
-The toy robot must not fall off the table during movement. This also includes the initial placement of the toy robot.
-Any move that would cause the robot to fall must be ignored.
-
-## Example Input and Output
-
-a)
-PLACE 0,0,NORTH
-MOVE
-REPORT
-Output: 0,1,NORTH
-
-b)
-PLACE 0,0,NORTH
-LEFT
-REPORT
-Output: 0,0,WEST
-
-c)
-PLACE 1,2,EAST
-MOVE
-MOVE
-LEFT
-MOVE
-REPORT
-Output: 3,3,NORTH
+ToyRobot/
+ ├─ Models/        # Core types like Direction, Position, Command
+ ├─ Services/      # RobotEngine, CommandParser
+ ├─ ViewModels/    # SimulatorViewModel
+ ├─ Views/         # SwiftUI SimulatorView
+ ├─ ToyRobotApp.swift
+ToyRobotTests/     # XCTest unit tests
 
 
-## Deliverables
-The source files, the test data and any test code as well as instructions on how to build, run and test it.
-It is not required to provide any graphical output showing the movement of the toy robot.
+How to Run
+Open the project in Xcode.
+Choose an iPhone simulator.
+Run the app.
+Type commands in the editor and tap Run.
